@@ -2,8 +2,9 @@
 
 
 **Advanced Software Engineering, Fall 2026** · Course project · Dr. Amjad AbuHassan
-<img width="1438" height="999" alt="cover" src="https://github.com/user-attachments/assets/6ad2bddd-652b-461c-b051-807e7039e15d" />
 
+
+<img width="1400" height="800" alt="cover" src="https://github.com/user-attachments/assets/6ad2bddd-652b-461c-b051-807e7039e15d" />
 
 Qaryati is an API-centric backend for structured, source-backed information about Palestinian villages: identity and names, geography, historical population records, history and heritage, agriculture and facilities.
 
