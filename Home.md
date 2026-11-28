@@ -5,8 +5,6 @@
 **Advanced Software Engineering, Fall 2026** · Course project · Dr. Amjad AbuHassan
 
 
-<img width="1400" height="500" alt="cover" src="https://github.com/user-attachments/assets/6ad2bddd-652b-461c-b051-807e7039e15d" />
-
 ---
 
 ## Overview
