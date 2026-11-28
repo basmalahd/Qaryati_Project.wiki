@@ -1,5 +1,6 @@
 # Qaryati: Palestinian Villages Knowledge Platform
 
+![Qaryati](https://github.com/basmalahd/Qaryati_Project/wiki/cover.png)
 
 **Advanced Software Engineering, Fall 2026** · Course project · Dr. Amjad AbuHassan
 
