@@ -80,6 +80,10 @@ Then open `http://localhost:8000/docs`. To load test data for performance runs:
 - **Evidence-based optimisation:** measured with k6; an index was rejected because the database was about 2% of request time, and the real bottleneck (one worker process) was fixed.
 - **Quality gates:** Ruff and 238 tests (about 99% coverage) run on every pull request.
 
+### Testing Metrics Clarification
+
+The Wiki's overall testing metrics (238 tests and approximately 99% coverage) represent the documented project test-suite metrics. The Production Validation Report separately records 92 selected backend tests executed during local production Docker validation. These figures refer to different testing scopes and are not contradictory.
+
 ## Team
 
 | Member | Branch |
