@@ -96,7 +96,7 @@ Demo rows use the slug prefix `demo-village-` and performance rows use `seed-vil
 The figures below refer to two different runs and are not contradictory:
 
 - **245 tests, about 99% coverage:** the full suite (unit and integration) run with `pytest --cov=app`, and the same suite that runs in CI on every pull request.
-- **92 tests:** a selected subset of backend tests executed inside the production Docker setup (`compose.prod.yml`) during local production validation, as recorded in the Production Validation Report.
+- **92 tests:** a selected subset of backend tests executed inside Docker during the local production validation of November 27, 2026, as recorded in the [Production Validation Report](https://github.com/basmalahd/Qaryati_Project/blob/main/docs/production-validation-report.md). That report covers a local Docker run only; it does not claim these results for GitHub Actions or for a public deployment.
 
 ## Team
 
