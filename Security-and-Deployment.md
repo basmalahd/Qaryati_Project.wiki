@@ -1,3 +1,5 @@
+# Security and Deployment
+
 ## 1. Overview
 
 This document describes the security measures and production deployment process for the Qaryati FastAPI backend.
@@ -99,6 +101,18 @@ Database migrations should not be reversed automatically without checking their 
 
 ## 11. Production Security Checklist
 
+### Verified During Local Production Docker Validation
+
+- [x] Production Docker image build completed successfully.
+- [x] PostgreSQL health check passed.
+- [x] Database migrations completed successfully.
+- [x] Production API started successfully.
+- [x] OpenAPI and Swagger endpoints returned HTTP 200.
+- [x] Health endpoint returned a successful response with database connectivity.
+- [x] Selected backend tests passed during local validation.
+
+### Production Deployment Requirements
+
 - [ ] Strong production credentials are configured.
 - [ ] `.env.prod` is excluded from Git.
 - [ ] JWT signing key is securely stored.
@@ -107,11 +121,29 @@ Database migrations should not be reversed automatically without checking their 
 - [ ] Application logs do not expose secrets.
 - [ ] Docker containers run as non-root users.
 - [ ] PostgreSQL is not publicly exposed.
-- [ ] Database migrations complete successfully.
 - [ ] Database backups and restoration are tested.
 - [ ] HTTPS is configured at the deployment entry point.
-- [ ] Docker build and runtime checks pass.
+- [ ] Public production deployment validation is completed.
+- [ ] Full production security audit is completed.
 
-## 12. Testing Status
+Items in the deployment requirements checklist should only be marked complete after they have been verified in the target deployment environment.
 
-The production Docker configuration has been reviewed, but Docker build and runtime verification are still pending because Docker is not currently available in the local development environment.
+## 12. Testing and Production Validation Status
+
+Production Docker validation was completed locally on November 27, 2026, using Docker Compose on a Windows development environment.
+
+The validation confirmed:
+
+- Production Docker image build completed successfully.
+- PostgreSQL started and became healthy.
+- Alembic migrations completed successfully.
+- Production API started successfully.
+- OpenAPI and Swagger endpoints returned HTTP 200.
+- Health endpoint returned a successful response with database connectivity.
+- 92 selected backend tests passed during local validation.
+
+The API was tested on port `8001` because port `8000` was already occupied.
+
+See `docs/production-validation-report.md` for the detailed validation results.
+
+**Scope limitation:** This was local production-container validation, not a public production deployment or a complete production security audit. Backup recovery, HTTPS deployment, and other production checklist items should only be marked as verified when they have been tested independently.
