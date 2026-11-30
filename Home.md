@@ -69,8 +69,19 @@ docker compose exec api alembic upgrade head
 docker compose exec api python -m app.scripts.create_admin --email you@example.com --name "Your Name"
 ```
 
-Then open `http://localhost:8000/docs`. To load test data for performance runs:
-`docker compose exec api python -m app.scripts.seed_performance_data`
+Then open `http://localhost:8000/docs`.
+
+Optional seed data:
+
+```bash
+# Demo data: 8 real villages with illustrative (not official) population values
+docker compose exec api python -m app.scripts.seed_demo_data
+
+# Bulk synthetic data for performance runs (k6)
+docker compose exec api python -m app.scripts.seed_performance_data
+```
+
+Demo rows use the slug prefix `demo-village-` and performance rows use `seed-village-`, so the two datasets never overlap. Each script has a `--clean` option that removes only its own rows.
 
 ## Highlights
 
@@ -80,9 +91,12 @@ Then open `http://localhost:8000/docs`. To load test data for performance runs:
 - **Evidence-based optimisation:** measured with k6; an index was rejected because the database was about 2% of request time, and the real bottleneck (one worker process) was fixed.
 - **Quality gates:** Ruff and 245 tests (about 99% coverage) run on every pull request.
 
-### Testing Metrics Clarification
+### Testing metrics clarification
 
-The Wiki's overall testing metrics (245 tests and approximately 99% coverage) represent the documented project test-suite metrics. The Production Validation Report separately records 92 selected backend tests executed during local production Docker validation. These figures refer to different testing scopes and are not contradictory.
+The figures below refer to two different runs and are not contradictory:
+
+- **245 tests, about 99% coverage:** the full suite (unit and integration) run with `pytest --cov=app`, and the same suite that runs in CI on every pull request.
+- **92 tests:** a selected subset of backend tests executed inside the production Docker setup (`compose.prod.yml`) during local production validation, as recorded in the Production Validation Report.
 
 ## Team
 
