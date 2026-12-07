@@ -14,7 +14,9 @@ Qaryati is an API-centric backend for structured, source-backed information abou
 Data quality is part of the domain: every population value cites a source, conflicting values are kept and flagged (not overwritten), and every change is audited.
 
 - Repository: https://github.com/basmalahd/Qaryati_Project
-- Live API docs when running: `http://localhost:8000/docs`
+- Repository: https://github.com/basmalahd/Qaryati_Project
+- Public API documentation: https://r0tnsbivb3.apidog.io
+- Run locally (development only): `http://localhost:8000/docs`
 
 ---
 
